@@ -3,131 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta ViaCEP</title>
-    <style>
-        /* CSS: Estilização moderna */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-
-        .card {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 320px;
-        }
-
-        input {
-            width: 80%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-            text-align: center;
-        }
-
-        button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background 0.3s;
-            width: 100%;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        #resultado {
-            margin-top: 20px;
-            text-align: left;
-            color: #333;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-    </style>
+    <meta name="description" content="Aplicativo rápido e offline para consulta de CEP e endereços no Brasil.">
+    <meta name="theme-color" content="#2563eb">
+    <title>Busca CEP | Rápido e Fácil</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>">
 </head>
 <body>
 
-    <div class="card">
-        <h2>Buscar Endereço</h2>
-        <p>Digite o CEP abaixo:</p>
+    <main class="card">
+        <header>
+            <div class="icon">📍</div>
+            <h1>Buscar Endereço</h1>
+            <p>Digite o CEP ou use sua localização</p>
+        </header>
         
-        <input type="text" id="cepInput" placeholder="Ex: 53433-260" maxlength="9" oninput="mascaraCEP(this)">
-        <button onclick="buscarCEP()">Consultar</button>
-
-        <div id="resultado"></div>
-    </div>
-
-    <script>
-        // Função para formatar o CEP enquanto o usuário digita (Máscara)
-        function mascaraCEP(input) {
-            // Remove tudo que não for número
-            let valor = input.value.replace(/\D/g, '');
+        <form id="cepForm">
+            <label for="cepInput" class="sr-only">Digite o CEP</label>
+            <input type="text" id="cepInput" placeholder="Ex: 53433-260" maxlength="9" inputmode="numeric">
             
-            // Se tiver mais de 5 números, coloca o traço automaticamente
-            if (valor.length > 5) {
-                valor = valor.replace(/^(\d{5})(\d)/, '$1-$2');
-            }
-            
-            // Atualiza o valor no campo
-            input.value = valor;
-        }
+            <button type="submit" id="btnConsultar" class="btn primary">Consultar CEP</button>
+            <button type="button" id="btnGps" class="btn secondary">
+                <span>🧭 Usar meu GPS</span>
+            </button>
+        </form>
 
-        // Função para buscar os dados na API
-        async function buscarCEP() {
-            // Pega o valor digitado e tira o traço para enviar para a API
-            let cepSujo = document.getElementById('cepInput').value;
-            let cepLimpo = cepSujo.replace(/\D/g, ''); 
-            
-            const divResultado = document.getElementById('resultado');
+        <div id="loading" class="hidden">Buscando...</div>
+        <div id="resultado" aria-live="polite"></div>
+    </main>
 
-            // Valida se o usuário digitou os 8 números
-            if(cepLimpo.length !== 8) {
-                divResultado.innerHTML = "<p style='color:red;'>Por favor, digite um CEP válido com 8 números.</p>";
-                return;
-            }
-
-            divResultado.innerHTML = "<p>Buscando...</p>";
-
-            try {
-                // Faz a requisição para a ViaCEP
-                const resposta = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
-                const dados = await resposta.json();
-
-                // Trata CEPs que têm 8 números, mas não existem
-                if(dados.erro) {
-                    divResultado.innerHTML = "<p style='color:red;'>CEP não encontrado!</p>";
-                    return;
-                }
-
-                // Exibe o resultado com sucesso
-                divResultado.innerHTML = `
-                    <strong>Rua:</strong> ${dados.logradouro || 'N/A'} <br>
-                    <strong>Bairro:</strong> ${dados.bairro || 'N/A'} <br>
-                    <strong>Cidade:</strong> ${dados.localidade} - ${dados.uf} <br>
-                    <strong>DDD:</strong> ${dados.ddd}
-                `;
-            } catch (erro) {
-                // Trata erros de conexão
-                divResultado.innerHTML = "<p style='color:red;'>Erro ao conectar com a API.</p>";
-                console.error("Erro:", erro);
-            }
-        }
-    </script>
-
+    <script src="script.js" defer></script>
 </body>
 </html>

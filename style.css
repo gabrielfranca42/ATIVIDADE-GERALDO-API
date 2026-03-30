@@ -1,0 +1,103 @@
+/* Variáveis para facilitar manutenção */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary: #e2e8f0;
+    --secondary-hover: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --bg-color: #f8fafc;
+    --error: #ef4444;
+    --success: #10b981;
+}
+
+/* Reset Básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Esconder elementos apenas visualmente para acessibilidade */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 32px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+header .icon { font-size: 40px; margin-bottom: 10px; }
+header h1 { font-size: 24px; margin-bottom: 8px; }
+header p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 2px solid var(--secondary);
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+input:focus { border-color: var(--primary); }
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn.primary { background-color: var(--primary); color: white; }
+.btn.primary:hover { background-color: var(--primary-hover); }
+
+.btn.secondary { background-color: var(--secondary); color: var(--text-main); }
+.btn.secondary:hover { background-color: var(--secondary-hover); }
+
+.hidden { display: none; }
+#loading { color: var(--primary); font-weight: bold; margin-top: 20px; }
+
+#resultado {
+    margin-top: 24px;
+    text-align: left;
+    background: var(--bg-color);
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    display: none; /* Oculto por padrão, ativado via JS */
+}
+
+#resultado.visible { display: block; }
+.erro { color: var(--error); text-align: center; font-weight: bold; }
